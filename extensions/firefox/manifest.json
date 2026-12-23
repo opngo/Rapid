@@ -1,0 +1,71 @@
+{
+  "manifest_version": 2,
+  "name": "Rapid Download Manager",
+  "version": "1.6.9",
+  "description": "Hands downloads from the browser to the Rapid desktop app.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rapid@plexus-apps",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "cookies",
+    "storage",
+    "contextMenus",
+    "notifications",
+    "webRequest",
+    "webRequestBlocking",
+    "activeTab",
+    "tabs",
+    "alarms",
+    "scripting",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "media.js",
+      "capture-firefox.js"
+    ],
+    "persistent": true
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "Rapid Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "video-overlay.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

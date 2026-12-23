@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+*.binlog
+
+# Packaged builds
+*.xpi
+*.msix
+publish/
+artifacts/
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+!.env.example
+*.log
+
+# Private notes: business strategy and pricing research, not for a public repo.
+internal/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Rapid.Core/Rapid.Core.csproj" />
+  <Project Path="Rapid.App/Rapid.App.csproj" />
+  <Project Path="Rapid.Setup/Rapid.Setup.csproj" />
+  <Project Path="Rapid.Tests/Rapid.Tests.csproj" />
+  <Project Path="Rapid.Check/Rapid.Check.csproj" />
+  <Project Path="Rapid.Cli/Rapid.Cli.csproj" />
+</Solution>

@@ -1,0 +1,26 @@
+<Window x:Class="Rapid.Setup.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="rapid setup" Width="820" Height="720" MinWidth="640" MinHeight="600" WindowStartupLocation="CenterScreen" Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14" WindowStyle="None" ResizeMode="CanResize" Closing="OnClosing">
+ <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="62" ResizeBorderThickness="6" CornerRadius="8" GlassFrameThickness="0" UseAeroCaptionButtons="False" /></shell:WindowChrome.WindowChrome>
+ <Border BorderBrush="{DynamicResource Line}" BorderThickness="1"><Grid>
+  <Grid.RowDefinitions><RowDefinition Height="64" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+  <Grid Margin="26,0,14,0"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image Source="Assets/rapid-icon.png" Width="30" Height="30" Margin="0,0,10,0" /><TextBlock Text="rapid" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center" /><TextBlock Text=" / setup" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="12,4,0,0" /></StackPanel><Button x:Name="CloseButton" Content="×" Width="42" Height="40" MinHeight="40" Padding="0" BorderThickness="0" FontSize="24" HorizontalAlignment="Right" Click="CloseClick" AutomationProperties.Name="Close setup" shell:WindowChrome.IsHitTestVisibleInChrome="True" /></Grid>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="32,16,32,20">
+   <TextBlock x:Name="Heading" Text="Install Rapid" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,10" />
+   <TextBlock x:Name="Description" Text="Install for your Windows account. No administrator access required." Foreground="{DynamicResource Muted}" FontSize="14" LineHeight="22" HorizontalAlignment="Left" />
+   <UniformGrid x:Name="Actions" Columns="3" Margin="0,16,0,16"><RadioButton x:Name="InstallOption" Content="Install / update" GroupName="Action" IsChecked="True" Checked="ActionChanged" /><RadioButton x:Name="RepairOption" Content="Repair" GroupName="Action" Checked="ActionChanged" /><RadioButton x:Name="RemoveOption" Content="Uninstall" GroupName="Action" Checked="ActionChanged" /></UniformGrid>
+   <TextBlock x:Name="ActionHint" Foreground="{DynamicResource Muted}" FontSize="12" LineHeight="20" />
+   <StackPanel x:Name="Associations" Margin="0,16,0,0">
+    <TextBlock Text="Optional file associations" FontSize="14" FontWeight="SemiBold" />
+    <CheckBox x:Name="TorrentAssociation" Content="Torrent files (.torrent)" IsChecked="False" Margin="0,10,0,0" />
+    <CheckBox x:Name="MagnetAssociation" Content="Magnet link files (.magnet)" IsChecked="False" Margin="0,2,0,0" />
+    <CheckBox x:Name="MagnetProtocolAssociation" Content="Magnet links (magnet:)" IsChecked="False" Margin="0,2,0,0" />
+    <TextBlock Text="Adds Rapid to Open with and Default apps. Existing defaults are not replaced; choose Rapid in Windows if prompted." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
+   </StackPanel>
+   <CheckBox x:Name="DeleteData" IsChecked="False" Visibility="Collapsed" Foreground="{DynamicResource Ink}" Margin="0,16,0,0" AutomationProperties.Name="Permanently delete the entire rapid app-data folder"><TextBlock Text="Also delete settings, history and all files saved inside rapid’s app-data folder. This is permanent." MaxWidth="540" /></CheckBox>
+   <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,16,0,0"><StackPanel><TextBlock Text="Install location" FontSize="14" FontWeight="SemiBold" /><TextBlock x:Name="LocationText" FontSize="12" Margin="0,7,0,0" TextWrapping="Wrap" /></StackPanel></Border>
+
+  </StackPanel></ScrollViewer>
+   <StackPanel x:Name="Activity" Grid.Row="2" Visibility="Collapsed" Margin="32,12,32,16"><ProgressBar x:Name="Progress" AutomationProperties.Name="Setup activity" IsIndeterminate="True" Height="6" Foreground="{DynamicResource Ink}" Background="{DynamicResource Line}" /><TextBlock x:Name="Status" Margin="0,14,0,0" LineHeight="22" AutomationProperties.LiveSetting="Polite" /></StackPanel>
+  <Border Grid.Row="3" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="32,20"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock x:Name="Footer" Text="Close Rapid before installing." Foreground="{DynamicResource Muted}" FontSize="11" VerticalAlignment="Center" LineHeight="18" Margin="0,0,20,0" /><Button x:Name="Primary" Grid.Column="1" Content="Install" Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" BorderBrush="{DynamicResource Accent}" MinWidth="156" IsDefault="True" Click="PrimaryClick" /></Grid></Border>
+ </Grid></Border>
+</Window>

@@ -1,0 +1,41 @@
+<Project>
+  <!-- Source folders copied over an existing checkout can retain timestamps older
+       than obj/bin. MSBuild's timestamp-only CoreCompile check then reuses a DLL
+       with an obsolete public API. Hash source contents before that check. -->
+  <Target Name="RapidCheckCoreSourceContent" BeforeTargets="CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true'">
+    <ItemGroup>
+      <_RapidSourceInputs Include="@(Compile);$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath)" />
+    </ItemGroup>
+    <GetFileHash Files="@(_RapidSourceInputs)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_RapidSourceHashes" />
+    </GetFileHash>
+    <Hash ItemsToHash="@(_RapidSourceHashes->'%(Identity)=%(FileHash)')" IgnoreCase="false">
+      <Output TaskParameter="HashResult" PropertyName="_RapidCurrentSourceStamp" />
+    </Hash>
+    <PropertyGroup>
+      <_RapidSourceStampFile>$(IntermediateOutputPath)rapid-core-source.stamp</_RapidSourceStampFile>
+    </PropertyGroup>
+    <ReadLinesFromFile File="$(_RapidSourceStampFile)" Condition="Exists('$(_RapidSourceStampFile)')">
+      <Output TaskParameter="Lines" ItemName="_RapidPreviousSourceStamp" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <_RapidCoreSourceChanged Condition="'$(_RapidCurrentSourceStamp)' != '@(_RapidPreviousSourceStamp)'">true</_RapidCoreSourceChanged>
+    </PropertyGroup>
+    <Message Importance="high" Text="rapid: Core source content changed; rebuilding engine and reference assembly."
+             Condition="'$(_RapidCoreSourceChanged)' == 'true'" />
+    <!-- Fixed SDK-generated outputs only. Never touch downloads, app settings,
+         NuGet caches, other projects, or caller-selected publish folders. -->
+    <Delete Files="@(IntermediateAssembly);@(IntermediateRefAssembly)" Condition="'$(_RapidCoreSourceChanged)' == 'true'" />
+  </Target>
+
+  <!-- Never commit the stamp on compiler failure. A subsequent build must retry. -->
+  <Target Name="RapidCommitCoreSourceContent" AfterTargets="CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true' and '$(_RapidCoreSourceChanged)' == 'true'">
+    <WriteLinesToFile File="$(_RapidSourceStampFile)" Lines="$(_RapidCurrentSourceStamp)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_RapidSourceStampFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

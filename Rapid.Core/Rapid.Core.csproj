@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Always enter MSBuild so content checks can detect timestamp-preserving copies. -->
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoTorrent" Version="3.0.2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Lets the tests shorten the stall timeout instead of waiting 30 seconds. -->
+    <InternalsVisibleTo Include="Rapid.Tests" />
+  </ItemGroup>
+
+  <Import Project="..\tools\Core-Source.targets" />
+</Project>

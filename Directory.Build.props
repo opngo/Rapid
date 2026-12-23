@@ -1,0 +1,12 @@
+<Project>
+  <!-- Settings every Rapid project shares, so the four project files only say what is
+       particular to them. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>Rapid contributors</Authors>
+    <Company>Rapid</Company>
+    <RepositoryUrl>https://github.com/opngo/Rapid</RepositoryUrl>
+    <Product>Rapid</Product>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A plain console runner rather than a test framework: it needs no packages, runs offline,
+    and the whole suite is one command. The engine is the part of Rapid worth testing and
+    it has no UI dependencies, so nothing more elaborate earns its keep here.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Rapid.Tests</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rapid.Core\Rapid.Core.csproj" />
+    <ProjectReference Include="..\Rapid.Cli\Rapid.Cli.csproj" />
+    <!-- Exercise the actual pairing policy without starting WinUI or using real app data. -->
+    <Compile Include="..\Rapid.App\Services\Pairing.cs" Link="AppServices\Pairing.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pure bootstrapper policy tests run without loading WPF or executing installers. -->
+    <Compile Include="..\Rapid.Setup\SetupOptions.cs" Link="SetupPolicy\SetupOptions.cs" />
+    <Compile Include="..\Rapid.Setup\SetupEngine.cs" Link="SetupPolicy\SetupEngine.cs" />
+  </ItemGroup>
+</Project>

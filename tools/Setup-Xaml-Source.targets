@@ -1,0 +1,36 @@
+<Project>
+  <!-- Source copies may have older timestamps than WPF's private markup cache.
+       Check actual XAML content before WPF decides whether generated fields are current. -->
+  <Target Name="RapidCheckSetupXamlContent" BeforeTargets="MarkupCompilePass1"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true'">
+    <ItemGroup>
+      <_RapidSetupXamlInputs Include="@(Page);@(ApplicationDefinition);$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath)" />
+    </ItemGroup>
+    <GetFileHash Files="@(_RapidSetupXamlInputs)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_RapidSetupXamlHashes" />
+    </GetFileHash>
+    <Hash ItemsToHash="@(_RapidSetupXamlHashes->'%(Identity)=%(FileHash)')" IgnoreCase="false">
+      <Output TaskParameter="HashResult" PropertyName="_RapidSetupXamlCurrent" />
+    </Hash>
+    <PropertyGroup>
+      <_RapidSetupXamlStamp>$(IntermediateOutputPath)rapid-setup-xaml.stamp</_RapidSetupXamlStamp>
+    </PropertyGroup>
+    <ReadLinesFromFile File="$(_RapidSetupXamlStamp)" Condition="Exists('$(_RapidSetupXamlStamp)')">
+      <Output TaskParameter="Lines" ItemName="_RapidSetupXamlPrevious" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <_RapidSetupXamlChanged Condition="'$(_RapidSetupXamlCurrent)' != '@(_RapidSetupXamlPrevious)'">true</_RapidSetupXamlChanged>
+    </PropertyGroup>
+    <Message Importance="high" Text="rapid: Setup XAML content changed; regenerating WPF controls and resources."
+             Condition="'$(_RapidSetupXamlChanged)' == 'true'" />
+    <!-- These are WPF-generated cache files in this configuration's obj folder only.
+         Keep downloaded files, app data, other projects and publish outputs untouched. -->
+    <Delete Files="$(IntermediateOutputPath)$(AssemblyName)_MarkupCompile.cache;$(IntermediateOutputPath)$(AssemblyName)_MarkupCompile.i.cache;$(IntermediateOutputPath)$(AssemblyName)_MarkupCompile.lref;$(IntermediateOutputPath)$(AssemblyName)_MarkupCompile.i.lref"
+            Condition="'$(_RapidSetupXamlChanged)' == 'true'" />
+  </Target>
+  <Target Name="RapidCommitSetupXamlContent" AfterTargets="Build"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true' and '$(_RapidSetupXamlChanged)' == 'true'">
+    <WriteLinesToFile File="$(_RapidSetupXamlStamp)" Lines="$(_RapidSetupXamlCurrent)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup><FileWrites Include="$(_RapidSetupXamlStamp)" /></ItemGroup>
+  </Target>
+</Project>
